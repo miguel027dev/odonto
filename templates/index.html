@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Buscar medicamento · Receita Odonto{% endblock %}
+{% block content %}
+<main class="screen home-screen">
+  <section class="content-panel home-content">
+    <header class="home-header">
+      <a class="brand-block" href="{{ url_for('index') }}" aria-label="Receita Odonto - início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <path d="M18 7c7 0 9 5 14 5s7-5 14-5c9 0 14 7 13 16-1 9-6 13-8 23-2 8-5 12-9 12-6 0-4-15-10-15S28 58 22 58c-4 0-7-4-9-12-2-10-7-14-8-23C4 14 9 7 18 7Z"></path>
+          </svg>
+        </span>
+        <span class="brand-copy"><small>RECEITA</small><strong>ODONTO</strong></span>
+      </a>
+      <div class="session-badge"><span class="status-dot"></span>Sem cadastro</div>
+    </header>
+
+    <section class="hero-copy">
+      <div class="eyebrow"><svg><use href="#i-spark"></use></svg> Consulta rápida e organizada</div>
+      <h1>Informação farmacológica com <span>clareza.</span></h1>
+      <p>Pesquise um medicamento, informe o contexto do paciente e visualize os dados essenciais em uma experiência simples e profissional.</p>
+    </section>
+
+    {% if request.args.get('erro') %}
+      <div class="error-box"><svg><use href="#i-info"></use></svg><span>{{ request.args.get('erro') }}</span></div>
+    {% endif %}
+
+    <section class="search-section" aria-label="Busca de medicamentos">
+      <form action="{{ url_for('selecionar') }}" method="post" id="searchForm" class="search-form">
+        <label class="search-box" for="medicamentoInput">
+          <svg class="search-icon"><use href="#i-search"></use></svg>
+          <input id="medicamentoInput" name="medicamento" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Busque por nome do medicamento" required>
+          <button type="button" id="clearSearch" class="clear-btn" aria-label="Limpar busca">×</button>
+        </label>
+        <div id="suggestions" class="suggestions" hidden></div>
+      </form>
+      <div class="search-helper"><span><svg><use href="#i-shield"></use></svg> Dados usados apenas nesta sessão</span><span>9 medicamentos disponíveis</span></div>
+    </section>
+
+    <section class="popular-section">
+      <div class="section-heading-row">
+        <div><span class="section-kicker">ACESSO RÁPIDO</span><h2>Medicamentos populares</h2></div>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Filtrar por categoria">
+        <button class="category-tab active" type="button" data-category="all">Todos</button>
+        <button class="category-tab" type="button" data-category="antibiotico">Antibióticos</button>
+        <button class="category-tab" type="button" data-category="aine">AINEs</button>
+        <button class="category-tab" type="button" data-category="analgesico">Analgésicos</button>
+      </div>
+
+      <div class="med-list">
+        {% for key, med in medicamentos.items() %}
+          {% set classe_lower = med.classe|lower %}
+          {% if 'antibiótico' in classe_lower %}{% set categoria='antibiotico' %}
+          {% elif 'anti-inflamatório' in classe_lower %}{% set categoria='aine' %}
+          {% elif 'analgésico' in classe_lower %}{% set categoria='analgesico' %}
+          {% else %}{% set categoria='outros' %}{% endif %}
+          <button class="med-chip" type="button" data-med="{{ key }}" data-category="{{ categoria }}">
+            <span class="med-icon"><svg><use href="#i-pill"></use></svg></span>
+            <span class="med-copy"><strong>{{ med.nome }}</strong><small>{{ med.classe }}</small></span>
+            <span class="med-arrow"><svg><use href="#i-arrow-right"></use></svg></span>
+          </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="info-card">
+      <div class="info-icon"><svg><use href="#i-shield"></use></svg></div>
+      <div><strong>Uso responsável</strong><p>As informações exibidas têm caráter informativo e não substituem diagnóstico, avaliação clínica ou prescrição por profissional habilitado.</p></div>
+    </aside>
+
+    <footer class="micro-footer">Receita Odonto <span>•</span> interface sem conta <span>•</span> dados temporários</footer>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Etapas">
+    <a class="active" href="{{ url_for('index') }}"><svg><use href="#i-search"></use></svg><span>Buscar</span></a>
+    <span><svg><use href="#i-user"></use></svg><span>Paciente</span></span>
+    <span><svg><use href="#i-file"></use></svg><span>Resultado</span></span>
+  </nav>
+</main>
+{% endblock %}

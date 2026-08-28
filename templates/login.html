@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Entrar · Receita Odonto{% endblock %}
+{% block content %}
+<main class="login-screen">
+  <section class="login-card">
+    <div class="login-brand">
+      <div class="login-logo tooth-mark" aria-hidden="true">
+        <svg viewBox="0 0 72 72" role="img">
+          <path d="M20 10c5-3 10-3 16 1 6-4 11-4 16-1 9 6 8 18 5 28-3 11-6 25-12 25-5 0-5-13-9-13s-4 13-9 13c-6 0-9-14-12-25-3-10-4-22 5-28Z"></path>
+        </svg>
+      </div>
+      <div>
+        <span>RECEITA</span>
+        <strong>ODONTO</strong>
+      </div>
+    </div>
+
+    <div class="login-copy">
+      <span class="login-badge"><svg><use href="#i-shield"></use></svg> Acesso rápido e seguro</span>
+      <h1>Seu fluxo clínico, sem cadastro complicado.</h1>
+      <p>Entre com uma conta Google e acesse imediatamente a busca, os dados do paciente e o resumo da receita.</p>
+    </div>
+
+    {% if request.args.get('erro') %}
+      <div class="login-alert">
+        <svg><use href="#i-info"></use></svg>
+        <div>
+          {% if request.args.get('erro') == 'google-nao-configurado' %}
+            <strong>Google Login ainda não configurado.</strong>
+            <span>Adicione GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET no arquivo .env.</span>
+          {% elif request.args.get('erro') == 'falha-google' %}
+            <strong>Não foi possível concluir o login.</strong>
+            <span>Tente novamente e confira a URL de redirecionamento no Google Cloud.</span>
+          {% else %}
+            <strong>Não foi possível acessar sua conta.</strong>
+            <span>Tente novamente com uma conta Google válida.</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <a class="google-login-btn {% if not google_configured %}is-unconfigured{% endif %}" href="{{ url_for('auth_google') }}">
+      <span class="google-g" aria-hidden="true">G</span>
+      <span>Continuar com Google</span>
+      <svg class="google-arrow"><use href="#i-arrow-right"></use></svg>
+    </a>
+
+    <div class="login-points">
+      <div><span><svg><use href="#i-check"></use></svg></span><p><strong>Sem criar conta</strong><small>Seu Google é o único acesso.</small></p></div>
+      <div><span><svg><use href="#i-check"></use></svg></span><p><strong>Qualquer conta Google</strong><small>Sem restrição por domínio.</small></p></div>
+      <div><span><svg><use href="#i-check"></use></svg></span><p><strong>Fluxo imediato</strong><small>Entrou, pesquisou, visualizou.</small></p></div>
+    </div>
+
+    <p class="login-footnote">O acesso Google identifica a sessão. O sistema não verifica registro profissional e o resumo exibido não substitui uma prescrição assinada.</p>
+  </section>
+</main>
+{% endblock %}

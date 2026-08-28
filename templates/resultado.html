@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Resultado · Receita Odonto{% endblock %}
+{% block content %}
+<main class="screen flow-screen result-screen">
+  <header class="flow-header compact-flow-header">
+    <div class="flow-nav">
+      <a href="{{ url_for('paciente') }}" class="icon-btn" aria-label="Voltar"><svg><use href="#i-chevron-left"></use></svg></a>
+      <div class="flow-title">Resultado</div>
+      <button class="icon-btn share-btn" type="button" aria-label="Compartilhar" data-share-title="{{ medicamento.nome }} · Receita Odonto"><svg><use href="#i-share"></use></svg></button>
+    </div>
+    <div class="progress-block result-progress">
+      <span class="progress-label">ETAPA 3 DE 3</span>
+      <div class="progress-track"><span style="width:100%"></span></div>
+    </div>
+  </header>
+
+  <section class="content-panel result-panel">
+    <section class="drug-hero premium-card">
+      <div class="drug-icon"><svg><use href="#i-pill"></use></svg></div>
+      <div class="drug-heading"><span class="verified-label"><svg><use href="#i-check"></use></svg> Medicamento localizado</span><h1>{{ medicamento.nome }}</h1><p>{{ medicamento.classe }}</p><div class="tag-row"><span class="route-tag">{{ medicamento.via }}</span><span class="generic-tag">Princípio ativo</span></div></div>
+    </section>
+
+    <section class="summary-card premium-card">
+      <div class="card-title-row"><div><span class="section-kicker">PACIENTE</span><h2>Resumo informado</h2></div><a href="{{ url_for('paciente') }}"><svg><use href="#i-edit"></use></svg>Editar</a></div>
+      <div class="summary-grid">
+        <div><span class="summary-icon"><svg><use href="#i-calendar"></use></svg></span><small>Idade</small><strong>{{ paciente.idade }}</strong></div>
+        <div><span class="summary-icon"><svg><use href="#i-weight"></use></svg></span><small>Peso</small><strong>{{ paciente.peso }}</strong></div>
+        <div><span class="summary-icon"><svg><use href="#i-user"></use></svg></span><small>Sexo</small><strong>{{ paciente.sexo or 'Não informado' }}</strong></div>
+      </div>
+      {% if paciente.condicao %}<div class="condition-line"><svg><use href="#i-heart"></use></svg><span>Condição informada: <strong>{{ paciente.condicao }}</strong></span></div>{% endif %}
+    </section>
+
+    <section class="prescription-card premium-card">
+      <div class="prescription-topline">
+        <div>
+          <span class="section-kicker">RESUMO DA RECEITA</span>
+          <h2>Visualização imediata</h2>
+        </div>
+        <span class="prescription-ready"><svg><use href="#i-check"></use></svg> Disponível</span>
+      </div>
+
+      <div class="prescription-sheet">
+        <div class="prescription-sheet-head">
+          <div class="mini-brand"><span>RECEITA</span><strong>ODONTO</strong></div>
+          <div class="prescription-user">
+            {% if current_user.picture %}<img src="{{ current_user.picture }}" alt="">{% endif %}
+            <div><small>Sessão Google</small><strong>{{ current_user.name }}</strong><span>{{ current_user.email }}</span></div>
+          </div>
+        </div>
+
+        <div class="rx-patient-line">
+          <small>PACIENTE</small>
+          <strong>{{ paciente.nome or 'Paciente não identificado por nome' }}</strong>
+          <span>{{ paciente.idade }} · {{ paciente.peso }}{% if paciente.sexo %} · {{ paciente.sexo }}{% endif %}</span>
+        </div>
+
+        <div class="rx-main">
+          <span class="rx-symbol">℞</span>
+          <div>
+            <small>MEDICAMENTO SELECIONADO</small>
+            <h3>{{ medicamento.nome }}</h3>
+            <p>{{ medicamento.classe }}</p>
+          </div>
+        </div>
+
+        <div class="rx-grid">
+          <div><small>Via</small><strong>{{ medicamento.via }}</strong></div>
+          <div><small>Apresentações</small><strong>{{ medicamento.formas }}</strong></div>
+          <div class="rx-full"><small>Posologia</small><strong class="clinical-required">Definir conforme avaliação e protocolo clínico</strong></div>
+        </div>
+
+        <div class="rx-status-note">
+          <svg><use href="#i-info"></use></svg>
+          <p><strong>Resumo disponível na hora.</strong> A dose, frequência, duração e quantidade não são geradas automaticamente; devem ser definidas pelo profissional responsável.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-card premium-card">
+      <div class="card-title-row"><div><span class="section-kicker">MEDICAMENTO</span><h2>Informações essenciais</h2></div></div>
+      <div class="detail-list">
+        <div class="detail-row"><span class="detail-icon"><svg><use href="#i-pill"></use></svg></span><div><small>Via de administração</small><strong>{{ medicamento.via }}</strong></div></div>
+        <div class="detail-row"><span class="detail-icon"><svg><use href="#i-file"></use></svg></span><div><small>Formas farmacêuticas</small><strong>{{ medicamento.formas }}</strong></div></div>
+        <div class="detail-row"><span class="detail-icon"><svg><use href="#i-info"></use></svg></span><div><small>Indicações gerais</small><strong>{{ medicamento.indicacoes }}</strong></div></div>
+      </div>
+    </section>
+
+    <details class="accordion-card premium-card" open>
+      <summary><span><span class="accordion-icon"><svg><use href="#i-shield"></use></svg></span><span><small>ATENÇÃO</small><strong>Alertas importantes</strong></span></span><b>⌄</b></summary>
+      <div class="accordion-body"><ul>{% for item in medicamento.alertas %}<li><span><svg><use href="#i-check"></use></svg></span>{{ item }}</li>{% endfor %}</ul></div>
+    </details>
+
+    <details class="accordion-card premium-card">
+      <summary><span><span class="accordion-icon"><svg><use href="#i-pill"></use></svg></span><span><small>REFERÊNCIA</small><strong>Medicamentos relacionados</strong></span></span><b>⌄</b></summary>
+      <div class="accordion-body"><div class="related-tags">{% for item in medicamento.relacionados %}<span>{{ item }}</span>{% endfor %}</div></div>
+    </details>
+
+    {% if paciente.observacoes %}<section class="notes-card premium-card"><span class="section-kicker">OBSERVAÇÕES</span><h2>Notas da consulta</h2><p>{{ paciente.observacoes }}</p></section>{% endif %}
+
+    <aside class="result-disclaimer"><svg><use href="#i-info"></use></svg><p>Conteúdo informativo. A decisão clínica, indicação, dose e prescrição devem ser definidas por profissional habilitado.</p></aside>
+
+    <div class="mobile-submit-spacer result-spacer"></div>
+    <div class="sticky-submit result-actions">
+      <a class="secondary-btn" href="{{ url_for('nova_busca') }}"><svg><use href="#i-search"></use></svg><span>Nova busca</span></a>
+      <button class="primary-btn" type="button" onclick="window.print()"><svg><use href="#i-printer"></use></svg><span>Imprimir</span></button>
+    </div>
+  </section>
+</main>
+{% endblock %}

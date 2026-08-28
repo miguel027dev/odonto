@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Paciente · Receita Odonto{% endblock %}
+{% block content %}
+<main class="screen flow-screen form-screen">
+  <header class="flow-header">
+    <div class="flow-nav">
+      <a href="{{ url_for('index') }}" class="icon-btn" aria-label="Voltar"><svg><use href="#i-chevron-left"></use></svg></a>
+      <div class="flow-brand"><span class="mini-mark"><svg><use href="#i-pill"></use></svg></span><span>Receita Odonto</span></div>
+      <span class="secure-mini"><svg><use href="#i-lock"></use></svg></span>
+    </div>
+    <div class="progress-block">
+      <span class="progress-label">ETAPA 2 DE 3</span>
+      <div class="progress-track"><span style="width:66%"></span></div>
+      <h1>Informações do paciente</h1>
+      <p>Adicione somente os dados necessários para contextualizar a consulta.</p>
+    </div>
+  </header>
+
+  <section class="content-panel form-panel">
+    <div class="selected-med premium-card">
+      <div class="selected-med-icon"><svg><use href="#i-pill"></use></svg></div>
+      <div class="selected-med-copy"><small>Medicamento selecionado</small><strong>{{ medicamento.nome }}</strong><span>{{ medicamento.classe }}</span></div>
+      <a href="{{ url_for('index') }}" class="change-link">Trocar</a>
+    </div>
+
+    <form method="post" class="patient-form" id="patientForm">
+      <section class="form-section">
+        <div class="form-section-title"><span class="form-number">01</span><div><h2>Dados básicos</h2><p>Informações para identificar o contexto do paciente.</p></div></div>
+
+        <label class="field-label">Nome <small>opcional</small>
+          <span class="input-shell"><svg><use href="#i-user"></use></svg><input name="nome" autocomplete="name" placeholder="Nome do paciente"></span>
+        </label>
+
+        <div class="field-grid">
+          <label class="field-label">Idade
+            <span class="input-shell"><svg><use href="#i-calendar"></use></svg><input name="idade" placeholder="Ex.: 25 anos" required></span>
+          </label>
+          <label class="field-label">Peso
+            <span class="input-shell"><svg><use href="#i-weight"></use></svg><input name="peso" inputmode="decimal" placeholder="Ex.: 70 kg" required></span>
+          </label>
+        </div>
+
+        <fieldset class="sex-fieldset"><legend>Sexo</legend><div class="segmented">
+          <label><input type="radio" name="sexo" value="Masculino" checked><span>Masculino</span></label>
+          <label><input type="radio" name="sexo" value="Feminino"><span>Feminino</span></label>
+          <label><input type="radio" name="sexo" value="Outro"><span>Outro</span></label>
+        </div></fieldset>
+      </section>
+
+      <section class="form-section clinical-section">
+        <div class="form-section-title"><span class="form-number">02</span><div><h2>Contexto clínico</h2><p>Campos opcionais para deixar o resumo mais completo.</p></div></div>
+
+        <label class="field-label">Condição especial <small>opcional</small>
+          <span class="select-shell"><svg><use href="#i-heart"></use></svg><select name="condicao"><option value="">Nenhuma informada</option><option>Gestação</option><option>Lactação</option><option>Doença renal</option><option>Doença hepática</option><option>Alergia medicamentosa</option><option>Outra condição clínica</option></select></span>
+        </label>
+
+        <label class="field-label">Observações <small>opcional</small>
+          <textarea name="observacoes" maxlength="500" placeholder="Alergias, condições clínicas, medicamentos em uso..."></textarea>
+          <span class="char-hint">Use apenas informações relevantes para a consulta.</span>
+        </label>
+      </section>
+
+      <aside class="privacy-card"><span><svg><use href="#i-shield"></use></svg></span><div><strong>Sem conta e sem cadastro</strong><p>Os dados informados ficam somente na sessão atual do navegador e são apagados ao iniciar uma nova busca.</p></div></aside>
+
+      <div class="mobile-submit-spacer"></div>
+      <div class="sticky-submit">
+        <button class="primary-btn" type="submit"><span>Ver resultado</span><svg><use href="#i-arrow-right"></use></svg></button>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}
